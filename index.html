@@ -28,7 +28,16 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,244,251,.86);backdro
 .vis{position:relative;aspect-ratio:1}
 .blob{position:absolute;border-radius:50%;filter:blur(2px);animation:fl 8s ease-in-out infinite}
 @keyframes fl{50%{transform:translate(10px,-14px) scale(1.04)}}
-.vis svg.btl{position:absolute;inset:0;width:100%;height:100%}
+.hph{position:absolute;left:12%;top:8%;width:76%;height:80%;border-radius:46% 54% 42% 58% / 52% 44% 56% 48%;overflow:hidden;box-shadow:0 30px 60px rgba(123,91,214,.18)}
+.hph img,.hsm img,.rit img{width:100%;height:100%;object-fit:cover;display:block}
+.hsm{position:absolute;right:4%;bottom:6%;width:30%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #fff;z-index:2}
+.pill{z-index:3}
+.rit{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px}
+.rit figure{margin:0;border-radius:32px;overflow:hidden;position:relative}
+.rit .r1{grid-row:span 2}.rit .r4{grid-column:2/4;background:var(--lil2);display:flex;align-items:center;gap:30px;padding:0 0 0 40px}
+.rit .r4 div{flex:1}.rit .r4 h3{font-size:clamp(24px,2.4vw,34px);margin-bottom:10px}.rit .r4 p{color:var(--mut)}
+.rit .r4 img{width:44%;height:100%}
+.rit figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:100px;padding:8px 14px;font-size:14px;font-weight:600}
 .pill{position:absolute;background:#fff;border-radius:100px;padding:10px 16px;font-size:14px;font-weight:500;box-shadow:0 10px 30px rgba(35,27,51,.08);display:flex;gap:8px;align-items:center}
 .cats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .cats button{flex:none;border:0;background:#fff;border-radius:100px;padding:12px 20px;font:500 15px Onest;cursor:pointer;display:flex;gap:8px;align-items:center}
@@ -92,7 +101,7 @@ section{padding:70px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;border-radius:100px;padding:12px 22px;z-index:80;transition:.4s;font-size:14px}.toast.op{transform:translate(-50%,0)}
 footer{padding:50px 0 30px;font-size:14px;color:var(--mut)}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:860px){.hd nav{display:none}.hd .logo{flex:1}.hero,.quiz,.pm{grid-template-columns:1fr}.quiz{padding:30px 20px;gap:26px}.grid{grid-template-columns:1fr 1fr;gap:12px}.ben{grid-template-columns:1fr 1fr}.pm .im{min-height:260px;border-radius:32px 32px 0 0}.pm .in{padding:26px 20px}.vis{max-width:420px;margin:0 auto;width:100%}}
+@media(max-width:860px){.rit{grid-template-columns:1fr 1fr;grid-template-rows:auto}.rit figure{aspect-ratio:1}.rit .r1{grid-row:auto;grid-column:1/-1;aspect-ratio:4/3}.rit .r4{grid-column:1/-1;aspect-ratio:auto;padding:24px;flex-direction:column;align-items:stretch}.rit .r4 img{width:100%;height:200px;border-radius:20px}.hd nav{display:none}.hd .logo{flex:1}.hero,.quiz,.pm{grid-template-columns:1fr}.quiz{padding:30px 20px;gap:26px}.grid{grid-template-columns:1fr 1fr;gap:12px}.ben{grid-template-columns:1fr 1fr}.pm .im{min-height:260px;border-radius:32px 32px 0 0}.pm .in{padding:26px 20px}.vis{max-width:420px;margin:0 auto;width:100%}}
 @media(max-width:520px){.pr h3{font-size:15px}.pr .add{width:36px;height:36px}.ben{grid-template-columns:1fr}.qb{padding:22px}}
 </style>
 </head>
@@ -108,14 +117,20 @@ footer{padding:50px 0 30px;font-size:14px;color:var(--mut)}footer .w{display:fle
  <h1>Уход, который кожа понимает с первого раза</h1><p>Сыворотки, кремы и масла, сваренные небольшими партиями в Нови-Саде. Не знаете, с чего начать? Пройдите подбор — это 4 вопроса.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#shop">В каталог</a><a class="btn o" href="#quiz">Подобрать уход</a></div></div>
  <div class="vis"><div class="blob" style="width:70%;height:70%;left:15%;top:12%;background:var(--lil2)"></div><div class="blob" style="width:38%;height:38%;right:2%;bottom:6%;background:var(--mint);animation-delay:-3s"></div><div class="blob" style="width:30%;height:30%;left:4%;top:8%;background:var(--pch);animation-delay:-5s"></div>
- <svg class="btl" viewBox="0 0 400 400"><g transform="translate(110 60)"><rect x="30" y="0" width="40" height="40" rx="8" fill="#231B33"/><rect x="38" y="36" width="24" height="16" fill="#3A2F52"/><rect x="0" y="50" width="100" height="200" rx="30" fill="#fff" opacity=".9"/><rect x="10" y="120" width="80" height="120" rx="22" fill="#B9A5EA" opacity=".55"/><text x="50" y="100" text-anchor="middle" font-family="Comfortaa" font-weight="700" font-size="16" fill="#231B33">flora</text></g>
- <g transform="translate(225 170)"><rect x="0" y="20" width="90" height="70" rx="20" fill="#FFD6C2"/><rect x="6" y="0" width="78" height="26" rx="10" fill="#231B33"/><text x="45" y="62" text-anchor="middle" font-family="Comfortaa" font-weight="700" font-size="12" fill="#231B33">cream</text></g></svg>
+ <div class="hph"><img src="img/p2.webp" alt="Девушка наносит крем"></div><div class="hsm"><img src="img/p10.webp" alt=""></div>
  <span class="pill" style="left:0;bottom:22%">⭐ 4,9 · 2 300 отзывов</span><span class="pill" style="right:0;top:14%">🐰 Cruelty free</span></div>
 </div>
 
 <section id="shop" style="padding-top:20px"><div class="w"><div class="sh"><h2>Каталог</h2><select id="so" style="border:0;background:#fff;border-radius:100px;padding:12px 18px;font:500 14px Onest" aria-label="Сортировка"><option value="pop">Популярные</option><option value="lo">Дешевле</option><option value="hi">Дороже</option></select></div>
 <div class="cats" id="cats"></div><div class="grid" id="grid" style="margin-top:22px"></div></div></section>
 
+<section style="padding-top:0"><div class="w"><div class="sh"><h2>Ритуал flora</h2></div>
+<div class="rit">
+ <figure class="r1"><img src="img/p16.webp" alt="Сыворотка с пипеткой" loading="lazy" style="object-position:30% 50%"><figcaption>Сыворотка «Утро» · 3 капли</figcaption></figure>
+ <figure><img src="img/p22.webp" alt="Сирень и кофе" loading="lazy"><figcaption>Скраб «Кофе и сирень»</figcaption></figure>
+ <figure><img src="img/p13.webp" alt="Флаконы" loading="lazy"><figcaption>Масла 30 мл</figcaption></figure>
+ <figure class="r4"><div><h3>Варим партиями по 200 флаконов</h3><p>Каждая партия — с датой на этикетке. Поэтому у нас нет складов со старым кремом, а в составе нет лишних консервантов.</p></div><img src="img/p20.webp" alt="Сирень" loading="lazy"></figure>
+</div></div></section>
 <section id="quiz"><div class="w"><div class="quiz"><div><span style="font-weight:600;color:#7B5BD6">Подбор ухода</span><h2 style="margin-top:12px">4 вопроса — и готовый ритуал для вашей кожи</h2><p style="color:var(--mut);margin-top:14px">Алгоритм составлен вместе с дерматологом. В конце — набор со скидкой 15%.</p></div><div class="qb" id="qb"></div></div></div></section>
 
 <section style="padding-top:0"><div class="w ben">
