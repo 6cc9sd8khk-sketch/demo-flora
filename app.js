@@ -1,7 +1,7 @@
 /* FLORA v2 — «Партия № 047» */
 (()=>{
 const {$,$$,reduce,fine}=Kit;Kit.hold=!reduce;
-const rsd=n=>Math.round(n).toLocaleString('ru-RU')+' RSD';
+const rsd=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
 const toast=(t)=>{const el=$('#toast');el.textContent=t;el.classList.add('op');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('op'),2200)};
 
 /* ── упаковки ── */
@@ -19,7 +19,7 @@ const P=[
  ['Гель для умывания «Мята»','face',1290,1590,'150 мл','#D8F3E8','#5CC79B','tube',4.7,['−20%'],[0,0,3,0,1],'Мягкий гель на мятной воде: очищает поры, не стягивая кожу.','Мятная вода, сок алоэ, кокоглюкозид, цинк PCA, экстракт зелёного чая.'],
  ['Тоник «Роза»','face',1490,null,'200 мл','#FFE0E6','#E2557A','bottle',4.8,[],[1,1,2,2,0],'Розовая вода из Казанлыкской розы. Успокаивает покраснения и готовит кожу к сыворотке.','Вода дамасской розы, сок алоэ, бетаин, аллантоин.'],
  ['Ночная сыворотка «Шиповник»','face',2690,null,'30 мл','#FDE1D3','#E07A4F','bottle',4.9,['Новинка'],[1,1,0,1,3],'Масляная сыворотка на ночь с бакучиолом — растительной альтернативой ретинолу.','Масло шиповника, бакучиол, сквалан, масло жожоба, витамин E.'],
- ['Масло для тела «Лаванда»','body',1890,null,'100 мл','#ECE4FB','#8E73D9','bottle',4.9,[],[2,0,0,3,0],'Сухое масло с лавандой с Фрушка-Горы. Впитывается за минуту, успокаивает перед сном.','Масло миндаля, масло виноградной косточки, эфирное масло лаванды, витамин E.'],
+ ['Масло для тела «Лаванда»','body',1890,null,'100 мл','#ECE4FB','#8E73D9','bottle',4.9,[],[2,0,0,3,0],'Сухое масло с лавандой с Алтая. Впитывается за минуту, успокаивает перед сном.','Масло миндаля, масло виноградной косточки, эфирное масло лаванды, витамин E.'],
  ['Скраб «Кофе и кокос»','body',1590,null,'250 г','#EFE2D6','#8A5A3C','jar',4.6,[],[0,2,0,0,3],'Кофе свежего помола из обжарочной по соседству и кокосовое масло. Кожа гладкая с первого раза.','Молотый кофе, тростниковый сахар, кокосовое масло, масло ши.'],
  ['Крем для рук «Миндаль»','body',790,null,'75 мл','#FFF1D9','#D8A24A','tube',4.8,[],[3,0,0,1,0],'Плотный крем для сухих рук. Не липнет — можно сразу браться за телефон.','Масло миндаля, масло ши, глицерин, пантенол, аллантоин.'],
  ['Шампунь «Крапива»','hair',1390,null,'250 мл','#DFF0D8','#6FA35C','tube',4.5,[],[0,0,3,0,0],'Бессульфатный шампунь с крапивой: волосы дольше остаются чистыми.','Отвар крапивы, кокоглюкозид, бетаин, протеины пшеницы.'],
@@ -114,7 +114,7 @@ function bump(s){const b=$(s);b.classList.remove('bump');void b.offsetWidth;b.cl
 $('#likeB').addEventListener('click',()=>{$$('#chips button').forEach(x=>x.classList.toggle('on',x.dataset.c==='fav'));S.cat='fav';movePill();grid(true);Kit.scrollTo($('#shop'),{offset:-80})});
 
 /* ── корзина ── */
-const FREE=4000,DV={c:['Курьер по Нови-Саду',390],p:['Post Express, 1–2 дня',250],s:['Самовывоз, Змај Јовина 14',0]};
+const FREE=4000,DV={c:['Курьер по Казани',390],p:['Почта России, 1–2 дня',250],s:['Самовывоз, ул. Баумана, 14',0]};
 function add(i,q=1,from){S.cart.set(i,(S.cart.get(i)||0)+q);upd();bump('#cartB');
   const b=from&&from.closest('.pr,.pm')?.querySelector('.im');if(b&&!reduce)fly(b,P[i]);
   toast(`«${P[i].n.replace(/ «.*/,'').replace(/«|»/g,'')}» — в корзине`)}
@@ -143,7 +143,7 @@ function drawer(){const T=tot(),n=qtyAll();let h=`<div class="dr-h"><h3>${S.step
      <div class="sm"><span>Товары</span><span>${rsd(T.sub)}</span></div>${T.rit?`<div class="sm"><span>Ритуал −15%</span><span>−${rsd(T.rit)}</span></div>`:''}${T.pr?`<div class="sm"><span>Промокод</span><span>−${rsd(T.pr)}</span></div>`:''}
      <div class="sm t"><span>Итого</span><span>${rsd(T.sub-T.rit-T.pr)}</span></div><button class="btn" type="button" data-next>Оформить заказ</button></div>`}
   else{h+=`<div class="dr-l"><div class="dv" style="margin:14px 0">${Object.entries(DV).map(([k,[t,c]])=>`<label><span><input type="radio" name="dv" value="${k}"${S.dv===k?' checked':''}>${t}</span><b>${!c||T.sub>=FREE?'бесплатно':rsd(c)}</b></label>`).join('')}</div>
-     <div style="display:grid;gap:8px"><input id="fN" placeholder="Имя" autocomplete="name" value="${S.fN||''}"><input id="fP" placeholder="Телефон, +381…" inputmode="tel" autocomplete="tel" value="${S.fP||''}">${S.dv==='s'?'':`<input id="fA" placeholder="Адрес доставки" autocomplete="street-address" value="${S.fA||''}">`}</div></div>
+     <div style="display:grid;gap:8px"><input id="fN" placeholder="Имя" autocomplete="name" value="${S.fN||''}"><input id="fP" placeholder="Телефон, +7…" inputmode="tel" autocomplete="tel" value="${S.fP||''}">${S.dv==='s'?'':`<input id="fA" placeholder="Адрес доставки" autocomplete="street-address" value="${S.fA||''}">`}</div></div>
      <div class="dr-f"><div class="sm"><span>Товары со скидками</span><span>${rsd(T.sub-T.rit-T.pr)}</span></div><div class="sm"><span>Доставка</span><span>${T.ship?rsd(T.ship):'бесплатно'}</span></div><div class="sm t"><span>К оплате</span><span>${rsd(T.all)}</span></div>
      <button class="btn" type="button" data-ok>Подтвердить заказ</button><button type="button" data-back style="color:var(--mut);font-size:14px">← Вернуться к корзине</button></div>`}
   dr.innerHTML=h}
